@@ -104,6 +104,8 @@ footer { padding: 40px 0 48px; text-align: center; }
 }
 .footer-links a:hover { opacity: 1; }
 
+.studio { display: block; margin: 24px auto 14px; }
+
 .copyright { font-size: 0.8rem; color: var(--white); opacity: 0.6; }
 
 @media (max-width: 640px) {
