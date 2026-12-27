@@ -1,0 +1,13 @@
+# The store images on the home page: files in assets/images/ and what they show.
+- image: solve
+  alt: "Raise islands: a solved puzzle rising from a pink sea, with a pirate ship"
+- image: grid
+  alt: "Simple rules, deep thinking: a puzzle half solved, with the sea shaded and the islands dotted"
+- image: levels
+  alt: "Train your brain: three boards, from a relaxed 5×5 to an expert 10×15"
+- image: daily
+  alt: "Climb the ranks: the day streak and the monthly leaderboard"
+- image: night
+  alt: "Play by moonlight: the menu's islands at night"
+- image: special
+  alt: "One mistake and you sink: the Special Challenge"

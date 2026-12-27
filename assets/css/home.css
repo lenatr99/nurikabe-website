@@ -1,112 +1,54 @@
-/* Home page: hero, rules, feature cards. */
+/* Home page: the sea picture, rules, store images, feature cards. */
 
-/* ---- Hero ---- */
-.hero { text-align: center; padding: 60px 0 80px; }
+/* The words sit on the open water in the middle of the picture. */
+.hero { position: relative; height: clamp(640px, 42.8vw, 860px); background: var(--sea) url(../images/sea.jpg) 50% 50% / cover; }
+.hero-text { position: absolute; top: 53%; left: 50%; transform: translate(-50%, -50%); width: min(500px, calc(100% - 40px)); text-align: center; color: var(--deep); }
+.hero h1 { font-size: 56px; margin: 0; letter-spacing: -.01em; color: var(--deep); }
+.hero p { margin: 0; }
+.subtitle { font-size: 21px; font-weight: 800; }
+.hero .tagline { font-size: 18px; font-weight: 700; margin: 8px auto 18px; max-width: 400px; line-height: 1.5; text-wrap: balance; }
+.stores { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.store { background: var(--plum); color: var(--sand); font-size: 19px; font-weight: 800; text-decoration: none; padding: 11px 28px; border-radius: 99px; }
+.store:hover { background: var(--deep); }
+.hero .devices { font-size: 15px; font-weight: 800; margin-top: 10px; }
+/* The sand's first wave laps over the picture. */
+.over-hero { position: relative; margin-top: -39px; }
 
-.hero-logo {
-    width: 72px;
-    height: 72px;
-    margin-bottom: 12px;
-    animation: float 4s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
-
-.hero h1 { font-size: 2.8rem; font-weight: 800; color: var(--white); line-height: 1.1; margin-bottom: 2px; }
-.hero .subtitle { font-size: 1.15rem; font-weight: 600; color: var(--white); opacity: 0.85; margin-bottom: 24px; }
-.hero .tagline { font-size: 1.1rem; color: var(--white); opacity: 0.9; max-width: 480px; margin: 0 auto 40px; }
-
-.store-badges { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
-.store-badges a { display: block; transition: transform 0.2s; }
-.store-badges a:hover { transform: translateY(-2px); }
-.store-badges .badge-apple img { height: 48px; }
-.store-badges .badge-google img { height: 70px; margin: -10px 0; }
+h2 { font-size: 30px; margin: 0 0 24px; }
 
 /* ---- How to play ---- */
-.rules .panel-body { padding-bottom: 56px; }
+.rules { display: flex; justify-content: center; align-items: center; gap: 32px 80px; flex-wrap: wrap; }
+.rules ol { list-style: none; counter-reset: n; margin: 0; padding: 0; max-width: 500px; }
+.rules li { counter-increment: n; display: flex; gap: 14px; margin-bottom: 14px; }
+.rules li span { line-height: 1.5; padding-top: 3px; }
+.rules li::before { content: counter(n); flex: 0 0 32px; height: 32px; line-height: 32px; border-radius: 10px; background: var(--plum); color: var(--sand); font-weight: 900; text-align: center; }
+.mini { display: grid; grid-template-columns: repeat(5, 54px); gap: 2px; padding: 2px; background: #d9b9cb; border-radius: 8px; box-shadow: 0 6px 0 #e3c3b4; overflow: hidden; }
+.mini span { height: 54px; background: #fff; color: var(--plum); font-weight: 900; font-size: 25px; line-height: 54px; text-align: center; }
+.mini .sea { background: var(--plum); }
 
-.rules h2 {
-    text-align: center;
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--text-pink);
-    margin-bottom: 28px;
-}
-
-.rules-list { list-style: none; display: grid; gap: 16px; max-width: 520px; margin: 0 auto; }
-
-.rules-list li { display: flex; align-items: flex-start; gap: 14px; font-size: 1rem; line-height: 1.5; }
-
-.rule-number {
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 0.85rem;
-    color: var(--white);
-    background: var(--pink);
-}
+/* ---- Store images ---- */
+.look { padding-top: 60px; }
+.look h2, .features h2 { text-align: center; }
+.strip { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 24px; padding: 4px max(24px, calc(50% - 760px)) 22px; }
+.strip img { flex: 0 0 auto; width: 238px; height: auto; border-radius: 22px; scroll-snap-align: start; }
 
 /* ---- Features ---- */
-.features { padding: 0 0 80px; }
-
-.features h2 {
-    text-align: center;
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--white);
-    margin-bottom: 32px;
-}
-
-.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-
-.feature-card {
-    background: var(--white);
-    border-radius: 20px;
-    padding: 32px 24px;
-    text-align: center;
-    box-shadow: 0 4px 24px var(--card-shadow);
-    transition: transform 0.2s;
-}
-.feature-card:hover { transform: translateY(-3px); }
-
-.feature-card .icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: var(--pink);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16px;
-}
-
-.feature-card .icon svg {
-    width: 24px;
-    height: 24px;
-    fill: none;
-    stroke: var(--white);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-.feature-card .icon svg.icon-fill { fill: var(--white); stroke: none; }
-
-.feature-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--text-pink); margin-bottom: 6px; }
-.feature-card p { font-size: 0.9rem; color: #777; line-height: 1.5; }
+.features { padding-top: 36px; padding-bottom: 24px; }
+.features h2 { margin-bottom: 30px; color: var(--deep); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card { background: var(--sand); border-radius: 22px; padding: 28px 26px; text-align: center; }
+.card h3 { font-size: 19px; margin: 14px 0 6px; }
+.card p { font-size: 16px; line-height: 1.5; margin: 0; text-wrap: balance; }
+.icon { width: 50px; height: 50px; padding: 12px; border-radius: 15px; background: var(--plum); margin: 0 auto; }
+.icon svg { display: block; width: 26px; height: 26px; fill: none; stroke: var(--sand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon svg.icon-fill { fill: var(--sand); stroke: none; }
 
 @media (max-width: 640px) {
-    .hero { padding: 40px 0 60px; }
-    .hero h1 { font-size: 2.1rem; }
-    .hero .subtitle { font-size: 1rem; }
-    .hero .tagline { font-size: 0.95rem; }
-    .feature-grid { grid-template-columns: 1fr; }
-    .store-badges { flex-direction: column; }
+    .hero { background-position: 47% 50%; }
+    .hero h1 { font-size: 40px; }
+    .subtitle { font-size: 19px; }
+    .hero .tagline { font-size: 17px; max-width: 310px; }
+    .store { font-size: 17px; padding: 10px 24px; }
+    h2 { font-size: 26px; }
+    .strip img { width: 210px; }
 }

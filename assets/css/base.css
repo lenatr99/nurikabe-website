@@ -1,114 +1,68 @@
-/* Shared by every page: colors, layout, nav, footer, page header, panels. */
+/* Shared by every page: colors, nav, footer, page header, the sand panels. */
+
+@font-face { font-family: Nunito; src: url(../fonts/nunito.ttf); font-weight: 200 1000; font-display: swap; }
 
 :root {
-    --pink: #E888AB;
-    --pink-light: #F2A7C3;
-    --pink-tint: #FDF2F6;
-    --pink-line: #F5D5E3;
-    --white: #ffffff;
-    --text-pink: #D4799B;
-    --text-dark: #2c2c2c;
-    --text-muted: #666;
-    --card-shadow: rgba(0, 0, 0, 0.06);
+    --sea: #de98ab;
+    --sand: #fff1dc;
+    --tile: #fffaf0;
+    --plum: #684568;
+    --deep: #45294a;    /* text straight on the sea */
+    --text: #4a3549;
+    --coral: #b0474f;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* { box-sizing: border-box; }
 
-body {
-    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--pink);
-    color: var(--text-dark);
-    min-height: 100vh;
-    line-height: 1.6;
-    overflow-x: hidden;
-}
+body { margin: 0; background: var(--sea); color: var(--text); font: 500 17px/1.65 Nunito, system-ui, sans-serif; overflow-x: hidden; }
 
-body.narrow { line-height: 1.7; }
+a { color: var(--coral); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible, .strip:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; border-radius: 6px; }
 
-.page { position: relative; z-index: 1; }
+h1, h2, h3 { color: var(--plum); line-height: 1.2; font-weight: 900; text-wrap: balance; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
 
-.container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-.narrow .container { max-width: 760px; }
-
-/* ---- Scattered background numbers, like the game ---- */
-.bg-numbers {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-}
-
-.bg-numbers span {
-    position: absolute;
-    font-weight: 800;
-    color: var(--pink-light);
-    opacity: 0.5;
-}
-
-.bg-numbers .n1  { top: 8%;  left: 4%;   font-size: 1.6rem; transform: rotate(-8deg); }
-.bg-numbers .n2  { top: 18%; right: 6%;  font-size: 1.2rem; transform: rotate(12deg); }
-.bg-numbers .n3  { top: 32%; left: 9%;   font-size: 2rem;   transform: rotate(-3deg); }
-.bg-numbers .n4  { top: 44%; right: 12%; font-size: 1.4rem; transform: rotate(6deg); }
-.bg-numbers .n5  { top: 55%; left: 3%;   font-size: 1.8rem; transform: rotate(-15deg); }
-.bg-numbers .n6  { top: 65%; right: 5%;  font-size: 1.3rem; transform: rotate(20deg); }
-.bg-numbers .n7  { top: 78%; left: 14%;  font-size: 1.5rem; transform: rotate(4deg); }
-.bg-numbers .n8  { top: 88%; right: 9%;  font-size: 1.7rem; transform: rotate(-10deg); }
-.bg-numbers .n9  { top: 12%; left: 45%;  font-size: 1.1rem; transform: rotate(8deg); }
-.bg-numbers .n10 { top: 72%; left: 40%;  font-size: 1.3rem; transform: rotate(-5deg); }
-.bg-numbers .n11 { top: 38%; right: 35%; font-size: 1.0rem; transform: rotate(14deg); }
-.bg-numbers .n12 { top: 92%; left: 50%;  font-size: 1.6rem; transform: rotate(-12deg); }
+.container { max-width: 1108px; margin: 0 auto; padding: 0 24px; }
 
 /* ---- Nav ---- */
-nav { padding: 20px 0; }
-nav .container { display: flex; justify-content: space-between; align-items: center; }
-
-.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.nav-brand img { width: 32px; height: 32px; }
-.nav-brand span { font-weight: 700; font-size: 1.1rem; color: var(--white); }
-
-.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
-.nav-links a {
-    color: var(--white);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
-    opacity: 0.85;
-    transition: opacity 0.2s;
-}
-.nav-links a:hover { opacity: 1; }
+nav { background: var(--sand); }
+nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+nav a { color: var(--plum); font-weight: 800; text-decoration: none; }
+nav a:hover, .footer-links a:hover { text-decoration: underline; }
+.nav-brand { display: flex; align-items: center; gap: 10px; font-size: 19px; white-space: nowrap; }
+.nav-brand img { border-radius: 9px; }
+.nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+.nav-links li { margin: 0; }
 
 /* ---- Page header (support, privacy) ---- */
-.page-header { text-align: center; padding: 48px 0 40px; }
-.page-header h1 { font-size: 2.2rem; font-weight: 800; color: var(--white); margin-bottom: 8px; }
-.page-header p { font-size: 1.05rem; color: var(--white); opacity: 0.9; }
+.page-header { text-align: center; padding-top: 52px; padding-bottom: 36px; }
+.page-header h1 { font-size: 42px; margin: 0 0 6px; color: var(--deep); }
+.page-header p { font-weight: 700; margin: 0; color: var(--deep); }
 
-/* ---- White panel with wavy edges ---- */
+/* ---- Sand panel with wavy edges ---- */
 .wave { display: block; width: 100%; height: 40px; }
-.wave path { fill: var(--white); }
+.wave path { fill: var(--sand); }
 .wave-top { margin-bottom: -1px; }
 .wave-bottom { margin-top: -1px; }
-.panel-body { background: var(--white); padding: 48px 0 64px; }
+.panel-body { background: var(--sand); padding: 32px 0 48px; }
+.page-header + .panel .container { max-width: 768px; }
+.page-header + .panel h2 { font-size: 23px; margin: 36px 0 10px; }
 
 /* ---- Footer ---- */
-footer { padding: 40px 0 48px; text-align: center; }
-
-.footer-links { display: flex; justify-content: center; gap: 28px; margin-bottom: 16px; flex-wrap: wrap; }
-.footer-links a {
-    color: var(--white);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 600;
-    opacity: 0.8;
-    transition: opacity 0.2s;
-}
-.footer-links a:hover { opacity: 1; }
-
-.studio { display: block; margin: 24px auto 14px; }
-
-.copyright { font-size: 0.8rem; color: var(--white); opacity: 0.6; }
+footer { text-align: center; padding: 36px 0 44px; font-size: 15px; color: var(--deep); }
+footer p { margin: 0; }
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; }
+.footer-links a { color: var(--deep); font-weight: 800; text-decoration: none; }
+.studio { display: block; margin: 26px auto 14px; }
 
 @media (max-width: 640px) {
-    .nav-links { gap: 16px; }
-    .page-header h1 { font-size: 1.8rem; }
+    nav .container { padding: 12px 16px; gap: 10px; }
+    .nav-brand { font-size: 16px; gap: 8px; }
+    .nav-brand img { width: 32px; height: 32px; }
+    .nav-links { gap: 14px; font-size: 15px; }
+    .page-header h1 { font-size: 32px; }
 }
+
+@media (max-width: 400px) { .nav-brand span { display: none; } }

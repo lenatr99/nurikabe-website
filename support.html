@@ -16,9 +16,9 @@ subtitle: From your first island to your next daily streak, find a little help h
 {% for group in site.data.faq %}
                     <h3 class="faq-group">{{ group.group | escape }}</h3>
 {% for item in group.questions %}
-                    <div class="faq-item">
-                        <h4>{{ item.q }}</h4>
+                    <details>
+                        <summary>{{ item.q }}</summary>
                         {{ item.a | markdownify }}
-                    </div>
+                    </details>
 {% endfor %}
 {% endfor %}

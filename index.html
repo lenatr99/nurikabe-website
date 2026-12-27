@@ -4,39 +4,53 @@ title: Nurikabe Islands - Logic Puzzle Game
 description: Unwind with Nurikabe Islands for iOS and Android. Explore 180 logic puzzles, solve three fresh daily challenges, and enjoy offline play at your own pace.
 stylesheet: home
 ---
-        <section class="hero container">
-            <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" class="hero-logo">
-            <h1>{{ site.title }}</h1>
-            <p class="subtitle">A little logic. A quiet escape.</p>
-            <p class="tagline">Turn numbers into islands in this Japanese logic puzzle. Start with a small grid, follow the clues, and discover where every island ends and the sea begins.</p>
-            <div class="store-badges">
-                <a href="{{ site.app_store_url }}" class="badge-apple">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-                         alt="Download on the App Store">
-                </a>
-                <a href="{{ site.google_play_url }}" class="badge-google">
-                    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-                         alt="Get it on Google Play">
-                </a>
+        <header class="hero">
+            <div class="hero-text">
+                <h1>{{ site.title }}</h1>
+                <p class="subtitle">A little logic. A quiet escape.</p>
+                <p class="tagline">Turn numbers into islands in this Japanese logic puzzle, with new puzzles every day.</p>
+                <p class="stores">
+                    <a class="store" href="{{ site.app_store_url }}">App Store</a>
+                    <a class="store" href="{{ site.google_play_url }}">Google Play</a>
+                </p>
+                <p class="devices">Free for iPhone, iPad and Android</p>
             </div>
-        </section>
+        </header>
 
-{% capture rules %}
-                    <h2>How to Play</h2>
-                    <ol class="rules-list">
+{% capture body %}
+                    <div class="rules" id="how-to-play">
+                        <div>
+                            <h2>How to Play</h2>
+                            <ol>
 {% for rule in site.data.rules %}
-                        <li><span class="rule-number">{{ forloop.index }}</span><span>{{ rule }}</span></li>
+                                <li><span>{{ rule }}</span></li>
 {% endfor %}
-                    </ol>
+                            </ol>
+                        </div>
+                        <div class="mini" role="img" aria-label="A solved 5×5 puzzle: islands of 2, 4 and 6 cells in one connected sea">
+{%- assign cells = "*,2,#,#,*,#,#,4,#,6,#,*,*,#,*,#,*,#,#,*,#,#,#,*,*" | split: "," -%}
+{%- for cell in cells %}<span{% if cell == "#" %} class="sea"{% endif %}>{% if cell != "#" and cell != "*" %}{{ cell }}{% endif %}</span>{% endfor -%}
+                        </div>
+                    </div>
 {% endcapture %}
-{% include panel.html id="how-to-play" class="rules" body=rules %}
+{% capture look %}
+            <section class="look">
+                <h2>A Look at the Islands</h2>
+                <div class="strip" tabindex="0" role="group" aria-label="A look at the islands">
+{% for item in site.data.look %}
+                    <img src="{{ '/assets/images/' | append: item.image | append: '.jpg' | relative_url }}" alt="{{ item.alt }}" width="560" height="1217" loading="lazy">
+{% endfor %}
+                </div>
+            </section>
+{% endcapture %}
+{% include panel.html body=body after=look class="over-hero" %}
 
         <section class="features container">
             <h2>Find Your Next Puzzle Break</h2>
-            <div class="feature-grid">
+            <div class="cards">
 {% for feature in site.data.features %}
-                <div class="feature-card">
-                    <div class="icon">{% include icons/{{ feature.icon }}.svg %}</div>
+                <div class="card">
+                    <div class="icon" aria-hidden="true">{% include icons/{{ feature.icon }}.svg %}</div>
                     <h3>{{ feature.title | escape }}</h3>
                     <p>{{ feature.text }}</p>
                 </div>

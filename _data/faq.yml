@@ -61,10 +61,10 @@
 
 - group: Settings & Customization
   questions:
-    - q: How do I change the color theme?
+    - q: How do I switch between day and night?
       a: >-
-        Open Settings from the main menu and tap any color swatch to apply a new theme. The change
-        takes effect immediately across the entire app.
+        Open **Settings** from the main menu and choose **Day**, **Night** or **System** under Theme.
+        System follows your device.
     - q: Is my progress saved?
       a: >-
         Your puzzle progress and settings save automatically on your device. Signing in to Game

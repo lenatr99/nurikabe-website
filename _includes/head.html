@@ -9,13 +9,14 @@
     <link rel="alternate" hreflang="{{ translation[0] }}" href="{{ translation[1] | absolute_url }}">
 {%- endfor %}
     <meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">
+    <meta name="theme-color" content="#fff1dc">
+    <meta property="og:title" content="{{ meta.title }}">
+    <meta property="og:description" content="{{ meta.description }}">
+    <meta property="og:image" content="{{ '/assets/images/share.jpg' | absolute_url }}">
     <title>{{ meta.title }}</title>
     <link rel="icon" type="image/png" href="{{ '/assets/images/icon.png' | relative_url }}">
     <link rel="apple-touch-icon" href="{{ '/assets/images/icon.png' | relative_url }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ '/assets/css/base.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/base.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {%- if stylesheet %}
-    <link rel="stylesheet" href="{{ '/assets/css/' | append: stylesheet | append: '.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/' | append: stylesheet | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {%- endif %}
