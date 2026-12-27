@@ -1,6 +1,6 @@
 # Nurikabe Islands website
 
-The site for [Nurikabe Islands](https://nurikabeislands.com), a logic puzzle game for iOS and Android. It's a small Jekyll site, and GitHub Pages builds and deploys it on every push to `main`.
+The site for [Nurikabe Islands](https://nurikabe.lenalab.si), a logic puzzle game for iOS and Android. It's a small Jekyll site, and GitHub Pages builds and deploys it on every push to `main`.
 
 ## Layout
 

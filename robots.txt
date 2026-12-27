@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nurikabeislands.com/sitemap.xml
+Sitemap: https://nurikabe.lenalab.si/sitemap.xml
